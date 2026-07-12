@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Ammar AI Chat"
+version = "1.0.0"
+id = "artifacts/ammar-ai-chat"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23057
+
+[services.development]
+run = "pnpm --filter @workspace/ammar-ai-chat run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ammar-ai-chat", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ammar-ai-chat/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23057"
+BASE_PATH = "/"
