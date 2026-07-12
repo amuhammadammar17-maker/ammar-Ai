@@ -1,0 +1,2 @@
+- [Clerk shadcn theme setup](clerk-shadcn-theme.md) — shadcn preset needs shadcn.css import + layer order + optimize:false or colors silently fall back to defaults.
+- [User-supplied OpenAI key path](openai-user-key.md) — when user declines the AI Integrations upgrade, use requestSecrets for their own OPENAI_API_KEY and call the OpenAI SDK directly instead.
